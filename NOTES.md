@@ -1,5 +1,15 @@
 # NOTES
 
+## 2026-12-14 · 清死 CSS 收口（0833aaa + 28475a8，-1045 行，工作树干净）
+
+- **这一段做了什么**：v2 三阶段换页后没人匹配的 CSS 全删——老「接下来 7 天」日历（`.cal-day*` / `.cal-load*` / `.cal-batch*` / `.cal-long*` / `.cal-figure` / `.cal-title*` / `.cal-note*` / `.cal-kicker` / `.cal-section*` / `.cal-hero*`）、昵称头像块（`.profile*` / `.avatar`）、首页报尾（`.start__foot` / `.start__rule`）、`.brand__latin`、`.answer-btn--ghost`、`.today-card__actions`、`.cal-detail__tag.is-miss`，外加 `copy.ts` 的 `CALENDAR_FORECAST_EXPLAIN_TITLE/BODY`。app.css -444 行，九套皮肤共 -600 行。
+- **判据不是拍脑袋**：`scripts/dead-css.mjs`（本次新加，只读）扫「CSS 有定义、但 src/ scripts/ index.html 里从未作为标识符出现」的 class → **156 处死定义**；删完剩 **16 处**，且全是 `TodayCard` 的 `is-${headline.tone}` 动态拼出来的 `.is-increase/.is-decrease/.is-paused`（活代码，必须留）。**下次跑它，`is-*` / `has-*` 一律先当活代码**。
+- **两个必须记住的坑（都会复发）**：① 解析 CSS 前**必须把注释抹成等长空白**——注释里提到的类名会让「上一行注释 + 本条选择器」被当成一个整体，第一版干跑差点把活着的 `.cal-detail` 整条删掉（注释里写着 `.cal-batch`）；② 删除区间的起点不能按「上一个非空白字符」回溯，否则会把**上一条规则的最后一行**也吞进去（实测两条相邻死规则的起点算成了同一个偏移）→ 改成「上一条 `}` 之后的第一个换行之后」，并在写入前断言**区间不重叠**（重叠就 exit 1，不写盘）。
+- **等值证据**（都在 `out/`，gitignore，一次性工具不提交）：`verify-purge.mjs`（被删的每个选择器片段都含死类名）+ `verify-purge-live.mjs`（**活选择器片段的声明体与 HEAD 逐字节一致，0 处差异**——这是「删的全是死的」的硬证据，比跑截图更可信）+ 括号配平检查。
+- **门禁**：`tsc` 0 · `vite build` 0 · `audit-screens` **54/54 fail 0**（`dataKept:true`）· `audit-month` **18/18 fail 0**，且对比度与删除前逐项相同（nocturne 浅 4.59、broadsheet done 18.47…，说明没有元素被误删掉样式）· `scan-tiny` **groups 0 / hardFail 0**。
+- **顺手发现、没顺手改的**：`scripts/audit-calendar.js` 仍在查 `.cal-day*` / `.cal-section__head`，自 v2 第二阶段起就是坏的（没有任何门禁调用它，属于历史残留）；`scripts/audit-screens.js:127` 的 `'.cal-hero__actions .btn--primary'` 兜底选择器也已成死选择器（不影响断言，只是噪音）。**要清就单独一条 commit，别混进产品改动。**
+- **下一步（NOTES 顶部那份清单更新后）**：① 月历手势翻月（仍只有 ‹ ›）② `absent` 单独视觉态（需 `CalendarDay` 先暴露字段）③ broadsheet 首页 37px 遗留滚动 ④ 清掉那两个审计残留。
+
 ## 2026-11-27 · 会话收尾：日历三个阶段全部完成（HEAD f71c750，工作树干净）
 
 - **这一轮交付**：① 数据页换真月历（fcf362e）② 复习批次做成可折叠卡片 + 具体词表（ebf290c）③ 点日期自动滚面板 + 释义只取主释义（f71c750）。全部已推 origin/main。
