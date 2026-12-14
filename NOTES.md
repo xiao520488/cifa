@@ -1,6 +1,6 @@
 # NOTES
 
-## 2026-12-14 · 清死 CSS 收口（0833aaa + 28475a8，-1045 行，工作树干净）
+## 2026-12-14 · 清死 CSS 收口（0833aaa + 28475a8 + cf5a1e1，-1045 行，已推 origin/main = cf5a1e1，工作树干净）
 
 - **这一段做了什么**：v2 三阶段换页后没人匹配的 CSS 全删——老「接下来 7 天」日历（`.cal-day*` / `.cal-load*` / `.cal-batch*` / `.cal-long*` / `.cal-figure` / `.cal-title*` / `.cal-note*` / `.cal-kicker` / `.cal-section*` / `.cal-hero*`）、昵称头像块（`.profile*` / `.avatar`）、首页报尾（`.start__foot` / `.start__rule`）、`.brand__latin`、`.answer-btn--ghost`、`.today-card__actions`、`.cal-detail__tag.is-miss`，外加 `copy.ts` 的 `CALENDAR_FORECAST_EXPLAIN_TITLE/BODY`。app.css -444 行，九套皮肤共 -600 行。
 - **判据不是拍脑袋**：`scripts/dead-css.mjs`（本次新加，只读）扫「CSS 有定义、但 src/ scripts/ index.html 里从未作为标识符出现」的 class → **156 处死定义**；删完剩 **16 处**，且全是 `TodayCard` 的 `is-${headline.tone}` 动态拼出来的 `.is-increase/.is-decrease/.is-paused`（活代码，必须留）。**下次跑它，`is-*` / `has-*` 一律先当活代码**。
