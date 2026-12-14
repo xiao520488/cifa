@@ -123,8 +123,8 @@ async (page) => {
     // 外观面板现在只从设置页的「快速切换」打开（首页调色板随三键一起删了）
     if (kind === 'sheet') return page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === '快速切换'); if (b) b.click(); return !!b; });
     if (kind === 'session') {
-      // v2：首页「开始背单词」还在；日历页那个已删，别再给日历留第二条入口
-      return page.evaluate(() => { const b = document.querySelector('.start .start__actions .btn--primary, .cal-hero__actions .btn--primary'); if (b) { b.click(); return true; } return false; });
+      // v2：只有首页「开始背单词」这一个入口（日历页那个按钮整块已随 UI v2 第一阶段删除，别再留兜底）
+      return page.evaluate(() => { const b = document.querySelector('.start .start__actions .btn--primary'); if (b) { b.click(); return true; } return false; });
     }
     return false;
   };
