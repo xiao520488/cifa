@@ -429,16 +429,6 @@
   border-bottom-color: var(--text);
 }
 
-/* 满版但手机装不下：390×844 实测内容 762.3、可用 741（差 37px）；
-   360×800 更差（758.6 vs 697）。这里只收手机档的密度，桌面档（≥768 §11 两栏）不动：
-   报名上留白 16→12、双线栏上下各 7→6、版心三条间隙 20→16、分类广告栏行 19→13。合计 −43。 */
-@media (max-width: 767px) {
-  [data-skin='broadsheet'] .start__masthead { padding-top: var(--space-3); padding-bottom: 6px; }
-  [data-skin='broadsheet'] .start__kicker { padding-block: 6px; }
-  [data-skin='broadsheet'] .start__body { gap: var(--space-4) 0; }
-  [data-skin='broadsheet'] .start__spec-row { padding-block: 6px 7px; }
-}
-
 /* 小灰字：--text-secondary #4c4c45 在底纹 #eaeae5 上 = 7.2:1（暗档 #c3c1b8 / #242420 = 8.7:1） */
 [data-skin='broadsheet'] .start__spec-k {
   font-family: var(--font-mono);
@@ -477,6 +467,25 @@
   min-height: 56px;
   font-size: var(--fs-body);
   letter-spacing: 0.2em;
+}
+
+/* 满版但手机装不下：390×844 实测可用 741、内容 762.3（差 37px）；360×800 可用 697、内容 758.6（差 78）。
+   只收手机档的密度，桌面档（≥768 §11 两栏）不动：
+   报名上留白 16→12、双线栏上下 7→6、版心三条间隙 20→16、分类广告栏行 19→13，合计 −43 → 390 归 0。
+   **必须放在 .start__spec-v 等基础规则之后**：同权重靠书写顺序取胜，放在前面会被后面的 font-size 盖掉（实测白改一轮）。 */
+@media (max-width: 767px) {
+  [data-skin='broadsheet'] .start__masthead { padding-top: var(--space-3); padding-bottom: 6px; }
+  [data-skin='broadsheet'] .start__kicker { padding-block: 6px; }
+  [data-skin='broadsheet'] .start__body { gap: var(--space-4) 0; }
+  [data-skin='broadsheet'] .start__spec-row { padding-block: 6px 7px; }
+}
+
+/* 小屏（≤380）再收 27px：版心间隙 16→12（−12）、版心上留白 20→16（−4）、
+   分类广告栏行情字 20→16（行高 27→21.6，四行 −25.6），合计 −41.6，360 由 78 → 0。
+   不藏任何一行信息；16px 即 --fs-body，仍在 --bs-label 14px 的中文下限之上。 */
+@media (max-width: 380px) {
+  [data-skin='broadsheet'] .start__body { gap: var(--space-3) 0; padding-top: var(--space-4); }
+  [data-skin='broadsheet'] .start__spec-v { font-size: var(--fs-body); }
 }
 
 /* ---------- 5b. 本报讯框：今日卡 = 版心里的一个新闻框 ---------- */
