@@ -888,32 +888,6 @@
   color: var(--warning);
 }
 
-/* 版记：余量的第三段落在它上下 */
-[data-skin='foundry'] .start__foot {
-  gap: 12px;
-  margin-top: auto;
-  margin-bottom: auto;
-  padding-top: 12px;
-  border-top: var(--fd-rule) solid var(--border-strong);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-  text-transform: none;
-}
-
-[data-skin='foundry'] .start__foot .btn--text {
-  min-height: 44px;
-  padding-inline: 4px;
-  font-size: 14px;
-  color: var(--text);
-}
-
-[data-skin='foundry'] .start__rule {
-  display: none;
-}
-
 /* ==========================================================================
    8. 按钮 —— 主按钮是黑，不是红；按下就像压进纸里
    ========================================================================== */
@@ -1013,43 +987,6 @@
   border-color: var(--danger);
   color: var(--danger);
   background: var(--bg);
-}
-
-/* ==========================================================================
-   9. 我的 / 抽屉 / 分段控件 —— 同一套硬边
-   ========================================================================== */
-
-[data-skin='foundry'] .avatar {
-  width: 56px;
-  height: 56px;
-  border: var(--fd-rule) solid var(--border-strong);
-  border-radius: 0;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--font-grot);
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: -0.02em;
-}
-
-[data-skin='foundry'] .profile__name {
-  border-bottom: var(--fd-rule) solid var(--border-strong);
-  border-radius: 0;
-  font-family: var(--font-grot);
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: -0.02em;
-}
-
-[data-skin='foundry'] .profile__name:focus {
-  border-bottom-color: var(--accent);
-}
-
-[data-skin='foundry'] .profile__meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--text-secondary);
 }
 
 [data-skin='foundry'] .section__title {
@@ -1427,10 +1364,6 @@
   [data-skin='foundry'] .skin-card:hover {
     border-color: var(--border-strong);
   }
-
-  [data-skin='foundry'] .profile__name:hover {
-    border-bottom-color: var(--border-strong);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1465,11 +1398,9 @@
    含 >4 个汉字的文本一律进 14px 正文档；纯拉丁标签（工序号、KIND、
    批次号）不动，它们靠字距分层而不是靠字号。 */
 
-[data-skin='foundry'] .start__foot,
 [data-skin='foundry'] .today-card__label,
 [data-skin='foundry'] .today-card__reason,
 [data-skin='foundry'] .start__spec-v,
-[data-skin='foundry'] .profile__meta,
 [data-skin='foundry'] .section__title,
 [data-skin='foundry'] .section__hint,
 [data-skin='foundry'] .stage-option__desc,

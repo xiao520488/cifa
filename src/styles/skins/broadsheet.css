@@ -469,31 +469,6 @@
   letter-spacing: 0.2em;
 }
 
-/* 版权行 / colophon：「进度只存在这台设备」9 个汉字 → 16px + secondary */
-[data-skin='broadsheet'] .start__foot {
-  gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-4);
-  padding-top: 9px;
-  border-top: var(--bs-rule) solid var(--text);
-  font-family: var(--font-mono);
-  font-size: var(--fs-body);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-}
-
-[data-skin='broadsheet'] .start__foot .btn--text {
-  font-size: var(--fs-body);
-  letter-spacing: 0.06em;
-  color: var(--text-secondary);
-}
-
-[data-skin='broadsheet'] .start__rule {
-  height: var(--bs-rule);
-  background: var(--border-strong);
-}
-
 /* ---------- 5b. 本报讯框：今日卡 = 版心里的一个新闻框 ---------- */
 
 /* 基线的圆角卡在这个皮肤里是「没画过的盒子」：0 圆角 0 阴影，改成 1px 墨框 + 真元素底色 */
@@ -1238,7 +1213,6 @@
 
 [data-skin='broadsheet'] .study-bar__title,
 [data-skin='broadsheet'] .study-bar__sub,
-[data-skin='broadsheet'] .profile__meta,
 [data-skin='broadsheet'] .section__hint,
 [data-skin='broadsheet'] .stage-option__desc,
 [data-skin='broadsheet'] .setting-row__value,
@@ -1246,9 +1220,6 @@
 [data-skin='broadsheet'] .sheet__desc,
 [data-skin='broadsheet'] .today-card__label,
 [data-skin='broadsheet'] .today-card__reason,
-[data-skin='broadsheet'] .cal-kicker,
-[data-skin='broadsheet'] .cal-section__hint,
-[data-skin='broadsheet'] .cal-note,
 [data-skin='broadsheet'] .cal-foot {
   font-size: 14px;
 }

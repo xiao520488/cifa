@@ -263,14 +263,6 @@ p {
   transform: translateY(-1px);
 }
 
-.brand__latin {
-  font-family: var(--font-serif);
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-}
-
 .icon-btn {
   display: inline-grid;
   place-items: center;
@@ -472,22 +464,6 @@ p {
   flex-direction: column;
   gap: var(--space-2);
   margin-top: var(--space-6);
-}
-
-.start__foot {
-  padding-top: var(--space-6);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  color: var(--text-tertiary);
-  font-size: 12px;
-}
-
-.start__rule {
-  flex: 1;
-  height: 1px;
-  background: var(--border);
 }
 
 /* ---------- 学习中 ------------------------------------------------------- */
@@ -769,71 +745,6 @@ p {
   .dock__btn {
     min-height: 52px;
   }
-}
-
-/* ---------- 我的 --------------------------------------------------------- */
-
-.profile {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-5) 0 var(--space-4);
-}
-
-.avatar {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--accent-weak);
-  color: var(--accent);
-  font-family: var(--font-serif);
-  font-size: 24px;
-  font-weight: 500;
-  user-select: none;
-}
-
-.profile__body {
-  flex: 1;
-  min-width: 0;
-}
-
-.profile__name {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  padding: 6px 0;
-  border: 0;
-  border-bottom: 1px dashed var(--border);
-  border-radius: 0;
-  background: transparent;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.4;
-  color: var(--text);
-  transition: border-color var(--duration-fast) var(--ease-out);
-}
-
-.profile__name::placeholder {
-  color: var(--text-tertiary);
-  font-weight: 400;
-}
-
-.profile__name:hover {
-  border-bottom-color: var(--border-strong);
-}
-
-.profile__name:focus {
-  border-bottom-color: var(--accent);
-}
-
-.profile__meta {
-  margin-top: var(--space-1);
-  font-size: 12px;
-  color: var(--text-tertiary);
 }
 
 /* 设置页抬头（v2 第一阶段）：替代原来的「圆形头像 + 昵称输入」那块。
@@ -1245,56 +1156,12 @@ p {
   padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
 }
 
-.cal-hero {
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--border);
-}
-
-.cal-kicker,
-.cal-section__hint,
 .today-card__label {
   font-family: var(--font-serif);
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-tertiary);
-}
-
-.cal-title {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-2);
-  margin-top: var(--space-2);
-  font-size: var(--fs-h1);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.cal-title b {
-  font-family: var(--font-serif);
-  font-size: var(--fs-display);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-
-.cal-title__sep {
-  color: var(--border-strong);
-}
-
-.cal-title__sub {
-  font-size: var(--fs-small);
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.cal-hero__reason {
-  margin-top: var(--space-2);
-  font-size: var(--fs-small);
-  color: var(--warning);
 }
 
 .cal-figures {
@@ -1306,57 +1173,11 @@ p {
   border-top: 1px solid var(--border);
 }
 
-.cal-figure dt {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--text-tertiary);
-}
-
-.cal-figure dd {
-  margin-top: var(--space-1);
-  font-family: var(--font-serif);
-  font-size: var(--fs-h2);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.cal-figure dd.is-warn {
-  color: var(--warning);
-}
-
 /* 桌面：四个读数排成一行，别在大屏上留一半空白 */
 @media (min-width: 768px) {
   .cal-figures {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-}
-
-.cal-note {
-  margin-top: var(--space-3);
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--border-strong);
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-
-.cal-note--warn {
-  border-left-color: var(--warning);
-  color: var(--warning);
-}
-
-.cal-hero__lede {
-  margin-top: var(--space-3);
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--text-tertiary);
-}
-
-.cal-hero__actions {
-  display: flex;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
 }
 
 /* ---------------------------------------------------------------- 月历（v2）
@@ -1591,11 +1412,6 @@ p {
   color: var(--accent-hover);
 }
 
-.cal-detail__tag.is-miss {
-  border-color: var(--warning);
-  color: var(--warning);
-}
-
 .cal-detail__tag.is-quiet {
   color: var(--text-tertiary);
 }
@@ -1800,204 +1616,7 @@ p {
   color: var(--text-tertiary);
 }
 
-.cal-section {
-  padding-top: var(--space-6);
-}
-
-.cal-section__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--border);
-}
-
-.cal-section__head h2 {
-  font-size: var(--fs-h2);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
 /* 窄屏：标题与提示上下排，避免「接下来 7 天」被挤成两行 */
-@media (max-width: 430px) {
-  .cal-section__head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-.cal-days {
-  display: flex;
-  flex-direction: column;
-}
-
-.cal-day {
-  padding-block: var(--space-4);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.cal-day--today {
-  border-left: 2px solid var(--accent);
-  padding-left: var(--space-3);
-  margin-left: calc(var(--space-3) * -1);
-}
-
-.cal-day--past {
-  opacity: 0.72;
-}
-
-.cal-day__head {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-
-.cal-day__date {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-variant-numeric: tabular-nums;
-}
-
-.cal-day__weekday {
-  font-size: 12px;
-  color: var(--text-tertiary);
-}
-
-.cal-day__badge {
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  padding: 1px 6px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--accent);
-  color: var(--accent);
-}
-
-.cal-day__badge--quiet {
-  border-color: var(--border);
-  color: var(--text-tertiary);
-}
-
-/* ---- 格子负荷行（v1.2）：一格里最该先看见的一行，槽位顺序见 REFACTOR_PLAN §6 ---- */
-.cal-day__load {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
-}
-
-.cal-load {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 2px var(--space-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-  font-size: var(--fs-small);
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.cal-load__v {
-  font-weight: 600;
-}
-
-/* 复习是当天的主任务：加大一档 + accent 描边与圆点 + 弱底色。
-   文字一律走 --text，不用 accent 当小字（深色皮肤下 accent 作文字对比度不够，v4 老坑）。 */
-.cal-load--primary {
-  padding: var(--space-1) var(--space-3);
-  border-color: var(--accent);
-  background: var(--accent-weak);
-  color: var(--text);
-  font-size: var(--fs-load);
-}
-
-.cal-load--primary .cal-load__v {
-  font-weight: 700;
-}
-
-.cal-load__dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-/* 逾期：只出现在历史日，与复习槽分开说 */
-.cal-load--warn {
-  border-color: var(--warning);
-  color: var(--warning);
-}
-
-/* 零占位（复习 —）与长期批次：虚线描边，明确「看过这里，确实没有」而不是漏渲染 */
-.cal-load--quiet {
-  border-style: dashed;
-}
-
-/* ↑ +5 奖励角标：延续设置页那套（文字 --text，强调靠描边） */
-.cal-load--up {
-  padding: 1px 7px;
-  border-color: var(--accent);
-  color: var(--text);
-  font-size: 11px;
-}
-
-/* ---- 来源小字：只回答「这批词是哪一天学的」，不再充当复习量 ---- */
-.cal-day__batches {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.cal-batch {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.cal-batch__k {
-  min-width: 4.2em;
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.cal-batch__v {
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.cal-day__empty {
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.cal-day__reason {
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--text-tertiary);
-}
-
-.cal-long__value {
-  padding-top: var(--space-3);
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-}
-
-.cal-long__note {
-  margin-top: var(--space-2);
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--text-tertiary);
-}
 
 .cal-foot {
   margin-top: var(--space-6);
@@ -2065,12 +1684,6 @@ p {
   font-size: 12px;
   line-height: 1.6;
   color: var(--text-tertiary);
-}
-
-.today-card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 /* ---------- 专注学习（复习 / 新词 / 即时复习）--------------------------- */
@@ -2269,17 +1882,6 @@ p {
 
 .answer-btn--unknown:hover {
   background: var(--surface-sunken);
-}
-
-.answer-btn--ghost {
-  flex-grow: 0.8;
-  border-color: transparent;
-  background: transparent;
-  color: var(--text-tertiary);
-}
-
-.answer-btn--ghost:hover {
-  color: var(--text);
 }
 
 .session-done {
@@ -2644,10 +2246,6 @@ html.is-theme-switching *::after {
     color: var(--text-secondary);
   }
 
-  .profile__name:hover {
-    border-bottom-color: transparent;
-  }
-
   .dock__toggle:hover {
     filter: none;
   }
@@ -2692,29 +2290,6 @@ html.is-theme-switching *::after {
 }
 
 .today-card__reason.is-paused {
-  color: var(--warning);
-}
-
-.cal-title__tag {
-  margin-left: var(--space-2);
-  padding: 1px 8px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-full);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
-  vertical-align: middle;
-  font-variant-numeric: tabular-nums;
-}
-
-.cal-title__tag.is-decrease {
-  border-color: var(--warning);
-  color: var(--warning);
-}
-
-.cal-title__tag.is-paused {
-  border-color: var(--warning);
   color: var(--warning);
 }
 
@@ -3223,16 +2798,6 @@ html.is-theme-switching *::after {
   line-height: 1.7;
 }
 
-/* 版权行位：脚注中文抬到 14，色阶继续走 tertiary（两档对比实测 ≥5:1） */
-[data-skin='paper'] .start__foot {
-  gap: var(--space-4);
-  font-size: 14px;
-}
-
-[data-skin='paper'] .start__rule {
-  background: var(--border-strong);
-}
-
 /* ④ ≥768：今日卡升级成词典左右跨页（左＝标题＋句子，右＝读数表） */
 @media (min-width: 768px) {
   [data-skin='paper'] .start__spec-row {
@@ -3273,14 +2838,7 @@ html.is-theme-switching *::after {
    这里只覆盖字号，不动行高与颜色；皮肤层用 [data-skin] 前缀的特异性更高，
    各自已经定过字号的地方照旧生效。 */
 
-.cal-kicker,
-.cal-note,
-.cal-section__hint,
-.cal-day__empty,
-.cal-long__note,
 .cal-foot,
-.cal-figure,
-.profile__meta,
 .stage-option__desc,
 .section__hint,
 .section__title,
@@ -3295,8 +2853,6 @@ html.is-theme-switching *::after {
 }
 
 /* 成句的说明文字：正文档，不是注脚档 */
-.cal-hero__lede,
-.cal-day__reason,
 .mistakes-empty__text,
 .dialog__text {
   font-size: 15px;

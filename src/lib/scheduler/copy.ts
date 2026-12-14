@@ -359,15 +359,6 @@ export function calendarReviewNote(day: CalendarDay): string {
   return '今天没有到期复习。';
 }
 
-/** 「接下来 7 天」标题旁那个问号的文案（真机反馈：未来的格子看着像 Bug）。 */
-export const CALENDAR_FORECAST_EXPLAIN_TITLE = '日历上的未来，只是「此刻已确定」的那部分';
-
-export const CALENDAR_FORECAST_EXPLAIN_BODY: readonly string[] = [
-  '复习间隔由你每天的作答决定：答对的往后挪，答错或选「模糊」的会提前回到 1 天批次。所以还没做到的那几天，此刻无法精确推演——离今天越近的数字越准。',
-  '某格显示「复习 —」不是漏排：那批词要等你把前面的复习做完，才会按新的间隔排到后面几天。',
-  '新词量按每日目标与自适应基线预估，往后可能因连续优秀（+5）或状态波动（减量、暂停）而变化。',
-];
-
 /** 未来 7 天没有长期批次时那一栏的文案：不留空、不隐藏。 */
 export function describeLongForecast(forecast: LongForecast | null): string {
   if (!forecast) return '近期无长期复习';

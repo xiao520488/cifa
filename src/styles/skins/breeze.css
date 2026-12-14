@@ -232,16 +232,6 @@
   margin-top: var(--space-5);
 }
 
-[data-skin='breeze'] .start__foot {
-  padding-top: var(--space-6);
-  color: var(--text-tertiary);
-  font-size: var(--fs-small);
-}
-
-[data-skin='breeze'] .start__rule {
-  background: transparent;
-}
-
 /* ---------- 4. 今日卡：一张白卡，数字大、标签小 ------------------------- */
 
 [data-skin='breeze'] .today-card {

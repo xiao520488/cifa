@@ -241,16 +241,6 @@
   border-inline-start: 2px solid var(--border-strong); /* 3.5:1 的灰线夹边，不用实心绿段 */
   color: var(--text);
 }
-/* 脚注：一句中文（9 字）+ 换阶段按钮；14px；360 挤不下就折行 */
-[data-skin='desk'] .start__foot {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3); margin-inline-end: calc(-1 * var(--page-x));
-  padding: var(--space-4) calc(var(--ds-cell) + var(--page-x)) var(--space-5) var(--ds-cell);
-  border-top: 1px solid var(--border); font-family: var(--font-sans); font-size: var(--fs-small);
-  color: var(--text-tertiary);
-}
-[data-skin='desk'] .start__rule { flex: 1 1 24px; min-width: 16px; height: 1px; background: var(--border); }
-[data-skin='desk'] .start__foot .btn--text { color: var(--text-secondary); }
 
 /* ---------- 7. 主 CTA：列底常驻动作条（七套皮肤没有一版把 CTA 放底缘）------ */
 [data-skin='desk'] .start__actions {
@@ -327,7 +317,6 @@
   [data-skin='desk'] .today-card__head { margin-inline: 0; padding-inline: var(--ds-cell); }
   [data-skin='desk'] .start__actions { margin-inline: 0; padding: var(--space-4) var(--ds-cell) calc(var(--space-4) + var(--space-2)); }
   [data-skin='desk'] .start__actions .btn--block { max-width: 420px; } /* 台面宽 548：绿条不铺满 */
-  [data-skin='desk'] .start__foot { margin-inline: 0; padding-inline: var(--ds-cell); }
 }
 
 /* ---------- 9. 首页之外：只补「线代影 + 中文小字下限 + 等宽读数」 ---------- */
@@ -335,14 +324,10 @@
 [data-skin='desk'] .sheet, [data-skin='desk'] .dialog { border: 1px solid var(--border-strong); border-radius: var(--radius-md); }
 [data-skin='desk'] .sheet { border-inline: 0; border-block-start: 1px solid var(--border-strong); }
 [data-skin='desk'] .word-row { border-radius: 0; }
-[data-skin='desk'] .stat__num, [data-skin='desk'] .cal-figure dd, [data-skin='desk'] .cal-load__v {
+[data-skin='desk'] .stat__num {
   font-family: var(--font-mono); font-variant-numeric: tabular-nums;
 }
-/* 短标签（≤2 字）收 13px；整句提示算正文，提到 14px —— 11px 大写衬线在本案一律读不动 */
-[data-skin='desk'] .cal-figure dt, [data-skin='desk'] .cal-kicker {
-  font-size: 13px; letter-spacing: 0.02em; text-transform: none;
-}
-[data-skin='desk'] .cal-section__hint, [data-skin='desk'] .setting-row__label,
+[data-skin='desk'] .setting-row__label,
 [data-skin='desk'] .skin-card__tag { font-size: var(--fs-small); letter-spacing: 0; }
 [data-skin='desk'] .skin-card, [data-skin='desk'] .skin-card__swatch { border-radius: var(--radius-sm); }
 
@@ -433,38 +418,7 @@
 /* ---------- 12. 学习日历：96px 读数格 / 日格台账行 / 负荷只给真数据着色 ---- */
 /* cal-figures = ≥768 侧栏读数格的语言搬进纸面列：min-height 96px、等宽大数、格间发丝缝线 */
 [data-skin='desk'] .cal-figures { margin-top: var(--space-4); padding-top: 0; gap: 0; border-top: 1px solid var(--border-strong); }
-[data-skin='desk'] .cal-figure {
-  display: flex; flex-direction: column; justify-content: center; gap: var(--space-1);
-  min-height: var(--ds-cell-h); padding: var(--space-3) var(--space-3) var(--space-3) 0;
-  border-bottom: 1px solid var(--border);
-}
-[data-skin='desk'] .cal-figure:nth-child(even) { border-inline-start: 1px solid var(--border); padding-inline: var(--space-3) 0; }
-[data-skin='desk'] .cal-figure dt { font-family: var(--font-mono); color: var(--text-secondary); letter-spacing: 0.1em; }
-[data-skin='desk'] .cal-figure dd { font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; }
-[data-skin='desk'] .cal-title b { font-family: var(--font-mono); font-size: var(--fs-display); font-weight: 500; letter-spacing: -0.02em; }
-[data-skin='desk'] .cal-title__tag { border-radius: var(--radius-sm); font-size: 13px; }
-/* 日格 = 台账行：日期等宽列头、角标方正化（13px）；
-   着色只发生在有真数据的 chip 上——--primary（真实到期/新词额度）保留 accent-weak 实底，
-   零占位 --quiet 维持虚线空槽，不给空格子画假刻度 */
-[data-skin='desk'] .cal-day__date { font-family: var(--font-mono); font-size: 16px; font-weight: 500; }
-[data-skin='desk'] .cal-day__weekday { font-size: 13px; }
-[data-skin='desk'] .cal-day__badge { font-size: 13px; letter-spacing: 0.06em; border-radius: var(--radius-sm); }
-[data-skin='desk'] .cal-day__badge--quiet { border-color: var(--border-strong); }
-[data-skin='desk'] .cal-load { font-family: var(--font-mono); border-radius: var(--radius-sm); }
-[data-skin='desk'] .cal-load__dot { border-radius: 0; } /* 方点小标，只在有真数据的 chip 内出现 */
-[data-skin='desk'] .cal-load--up { border-radius: var(--radius-sm); font-size: 12px; } /* 「↑ +5」纯符号/数字 */
-[data-skin='desk'] .cal-batch { font-family: var(--font-mono); font-size: var(--fs-small); } /* 「11/22 那批 · 5 词」整句，14 下限 */
-/* 中文正文下限：kicker / 注语 / 整句说明 / 数字脚注条一律提到 14px（脚注原 11px 最危险） */
-[data-skin='desk'] .cal-kicker { font-size: var(--fs-small); }
-[data-skin='desk'] .cal-note, [data-skin='desk'] .cal-hero__lede, [data-skin='desk'] .cal-day__empty,
-[data-skin='desk'] .cal-day__reason, [data-skin='desk'] .cal-long__note { font-size: var(--fs-small); line-height: 1.7; }
-[data-skin='desk'] .cal-long__value { font-family: var(--font-mono); }
 [data-skin='desk'] .cal-foot { font-size: 14px; } /* 数字条里有「目标/未学/短期」等成串中文：--fs-small 是 13px，不够 */
-/* hero 主按钮 = 首页 CTA 同款人格（52px 松绿 + 拉丁箭头短码） */
-[data-skin='desk'] .cal-hero__actions .btn { min-height: 52px; letter-spacing: 0.06em; }
-[data-skin='desk'] .cal-hero__actions .btn::after {
-  content: '→'; font-family: var(--font-mono); font-size: 16px; font-weight: 400;
-}
 
 /* ---------- 13. 错词本：台账行 + 行尾日期列 -------------------------------- */
 /* 行出血到屏边、通栏底线；右侧「次数 / 日期 / 下次复习」排成一列等宽账尾 */
@@ -483,11 +437,6 @@
 [data-skin='desk'] .mistake-row__hint { font-size: var(--fs-small); } /* 「下次复习 12/3」整句提示 →14 */
 [data-skin='desk'] .mistake-quiz__meta { font-size: var(--fs-small); line-height: 1.7; }
 [data-skin='desk'] .mistakes-empty__text { font-size: var(--fs-small); line-height: 1.7; }
-/* 单测两键复用 §11 的 .answer-dock，不另立语言 */
-
-/* ---------- 14. 我的：stat = 抽屉读数格（≥96px）/ section__title = 台账小标 -- */
-[data-skin='desk'] .avatar { border-radius: var(--radius-md); border: 1px solid var(--border); } /* 方角印章，不做圆 */
-[data-skin='desk'] .profile__meta { font-size: var(--fs-small); } /* 「四级 · 已学 N / N 词」整句，12→14 */
 [data-skin='desk'] .stat {
   flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-1);
   min-height: var(--ds-cell-h); padding: var(--space-3) var(--ds-cell);
@@ -561,9 +510,6 @@
     width: 100%; max-width: none; margin: 0; padding: var(--space-3) var(--page-x) calc(var(--space-3) + env(safe-area-inset-bottom));
     border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; background: var(--bg);
   }
-  /* 读数四格横排：缝线从「偶数格」改为「首格以外每格」，缝后统一补 12px 槽 */
-  [data-skin='desk'] .cal-figure:nth-child(even) { border-inline-start: 0; }
-  [data-skin='desk'] .cal-figure + .cal-figure { border-inline-start: 1px solid var(--border); padding-inline: var(--space-3) 0; }
 }
 
 /* ---------- 16. 交互态：hover 只给指针设备；focus / active / disabled 齐备 - */
@@ -586,7 +532,6 @@
   [data-skin='desk'] .btn--primary:hover:not(:disabled) { background: var(--accent-hover); }
   [data-skin='desk'] .btn--secondary:hover:not(:disabled) { background: var(--surface-sunken); }
   [data-skin='desk'] .today-card__links .btn:hover:not(:disabled) { color: var(--ds-rail-ink); }
-  [data-skin='desk'] .start__foot .btn--text:hover:not(:disabled) { color: var(--text); }
   [data-skin='desk'] .icon-btn:hover { border-color: var(--text-tertiary); background: var(--row-hover); }
   [data-skin='desk'] .avatar-btn:hover { transform: none; background: var(--accent-weak); }
   /* 深色块内的 hover 走轨面色，浅底 row-hover 在 rail 上不可见 */

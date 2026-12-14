@@ -182,14 +182,6 @@
   transform: none;
 }
 
-[data-skin='instrument'] .brand__latin {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: var(--text-tertiary);
-}
-
 [data-skin='instrument'] .topbar__meta {
   display: flex;
   align-items: baseline;
@@ -525,19 +517,6 @@
 
 [data-skin='instrument'] .start__actions {
   margin-top: var(--space-4);
-}
-
-/* 页脚两串中文都超过 4 字，字号必须进正文档（14px） */
-[data-skin='instrument'] .start__foot {
-  align-items: center;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  line-height: 1.3;
-  color: var(--text-tertiary);
 }
 
 /* 页脚短线回归基线发丝线：无真数据的 repeating 刻度缝已拆除（假刻度嫌疑） */
@@ -983,33 +962,6 @@
   box-shadow: 0 0 0 2px var(--mask);
 }
 
-/* ---------- 8. 我的 / 分段 / 卡片 / 抽屉 --------------------------------- */
-[data-skin='instrument'] .avatar {
-  border: 1px solid var(--border-strong);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 20px;
-  font-weight: 500;
-}
-
-[data-skin='instrument'] .profile__name {
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-sans);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-[data-skin='instrument'] .profile__meta {
-  margin-top: 2px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--text-tertiary);
-}
-
 [data-skin='instrument'] .section {
   padding: var(--space-5) 0;
   border-top: 1px solid var(--border);
@@ -1280,8 +1232,7 @@
   }
 
   [data-skin='instrument'] .start__masthead,
-  [data-skin='instrument'] .start__kicker,
-  [data-skin='instrument'] .start__foot {
+[data-skin='instrument'] .start__kicker {
     max-width: var(--content-max);
   }
 
@@ -1397,10 +1348,6 @@
   [data-skin='instrument'] .skin-card:hover {
     border-color: var(--accent);
   }
-
-  [data-skin='instrument'] .profile__name:hover {
-    border-bottom-color: var(--border-strong);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1421,9 +1368,7 @@
 
 [data-skin='instrument'] .today-card__label,
 [data-skin='instrument'] .today-card__reason,
-[data-skin='instrument'] .start__foot,
 [data-skin='instrument'] .start__spec-v,
-[data-skin='instrument'] .profile__meta,
 [data-skin='instrument'] .section__title,
 [data-skin='instrument'] .section__hint,
 [data-skin='instrument'] .stage-option__desc,
@@ -1431,9 +1376,6 @@
 [data-skin='instrument'] .stat__unit,
 [data-skin='instrument'] .study-bar__sub,
 [data-skin='instrument'] .sheet__desc,
-[data-skin='instrument'] .cal-kicker,
-[data-skin='instrument'] .cal-section__hint,
-[data-skin='instrument'] .cal-note,
 [data-skin='instrument'] .cal-foot {
   font-size: 14px;
 }

@@ -95,15 +95,17 @@
 
 /* 数字 / 读数 / 单位：一律 Plex Mono + tabular-nums；仪表感来自等宽，不是来自衬线 */
 [data-skin='bento'] .readout__v,
-[data-skin='bento'] .today-card__figure b, [data-skin='bento'] .today-card__tag,
-[data-skin='bento'] .today-card__label, [data-skin='bento'] .topbar__meta,
-[data-skin='bento'] .stat__num, [data-skin='bento'] .cal-figure dd,
-[data-skin='bento'] .cal-day__date, [data-skin='bento'] .cal-long__value,
-[data-skin='bento'] .cal-load, [data-skin='bento'] .word-row__index,
-[data-skin='bento'] .study-bar__title, [data-skin='bento'] .study-bar__sub,
-[data-skin='bento'] .session-done__text, [data-skin='bento'] .mistake-row__meta,
-[data-skin='bento'] .stepper__value, [data-skin='bento'] .cal-batch__k,
-[data-skin='bento'] .cal-title b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+[data-skin='bento'] .today-card__figure b,
+[data-skin='bento'] .today-card__tag,
+[data-skin='bento'] .today-card__label,
+[data-skin='bento'] .topbar__meta,
+[data-skin='bento'] .stat__num,
+[data-skin='bento'] .word-row__index,
+[data-skin='bento'] .study-bar__title,
+[data-skin='bento'] .study-bar__sub,
+[data-skin='bento'] .session-done__text,
+[data-skin='bento'] .mistake-row__meta,
+[data-skin='bento'] .stepper__value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 /* ---------- 4. 顶栏 + 三格读数条 ------------------------------------------- */
 [data-skin='bento'] .topbar {
@@ -168,13 +170,6 @@
    （Anki 26.10 重复计数被回滚的教训）。首屏指标 = 读数条 3 + 磁贴 4 = 7 个，每个数只出现一次。 */
 [data-skin='bento'] .start__spec { display: none; }
 [data-skin='bento'] .start__actions { margin-top: var(--space-5); gap: var(--space-2); }  /* eyebrow → 24 */
-[data-skin='bento'] .start__foot {
-  margin-top: auto;  /* 剩余空白全部留在报尾之前；内容超高时自动塌成 padding-top */
-  align-items: center; gap: var(--space-3); padding-top: var(--space-5);
-  font-family: var(--font-mono); font-size: var(--bt-label); letter-spacing: 0.02em;
-  color: var(--text-tertiary);
-}
-[data-skin='bento'] .start__rule { height: 1px; background: var(--border); }
 
 /* ---------- 6. 磁贴组：1 大 + 2 小 + 1 长 的不对称阵型 --------------------- */
 [data-skin='bento'] .today-card {
@@ -328,42 +323,39 @@
 }
 /* dock / answer-dock / 进度条精修已升级为整屏结构，见 8B；这里只留 flash 卡与小字 */
 [data-skin='bento'] .answer-btn--unknown { color: var(--danger); }  /* 红只给错词 / 危险 */
-[data-skin='bento'] .answer-btn--ghost { color: var(--text-secondary); }
 [data-skin='bento'] .sheet { border: 1px solid var(--border-strong); background: var(--surface); box-shadow: var(--shadow-sm); }
 [data-skin='bento'] .dialog { border: 1px solid var(--border-strong); background: var(--surface-raised); box-shadow: var(--shadow-sm); }
-[data-skin='bento'] .section, [data-skin='bento'] .setting-row,
-[data-skin='bento'] .cal-hero, [data-skin='bento'] .cal-day { border-color: var(--border); }
+[data-skin='bento'] .section,
+[data-skin='bento'] .setting-row { border-color: var(--border); }
 [data-skin='bento'] .stage-option,
 [data-skin='bento'] .skin-card { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
 [data-skin='bento'] .stage-option[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-weak); }
 [data-skin='bento'] .stage-option[aria-pressed='true'] .stage-option__desc,
 [data-skin='bento'] .stage-option[aria-pressed='true'] .stage-option__count { color: var(--text-secondary); }
-/* segmented / stat / toast 的结构语言分别在 8F / 8E / 8B，这里只留读数与遮挡兜底 */
-[data-skin='bento'] .cal-figure dd { font-weight: 600; }
-[data-skin='bento'] .cal-day--past { opacity: 0.9; }  /* 0.72 叠 tertiary 小字会掉到 4.5 以下 */
 /* teal 当文字用一律压深一档（accent 作字 on bg 只 4.37:1，accent-hover 6.08:1） */
 [data-skin='bento'] .meaning__pos,
-[data-skin='bento'] .flash-card__reveal,
-[data-skin='bento'] .cal-day__badge { color: var(--accent-hover); font-size: var(--bt-label); letter-spacing: 0.02em; }
-[data-skin='bento'] .cal-day__badge--quiet { color: var(--text-tertiary); }
+[data-skin='bento'] .flash-card__reveal { color: var(--accent-hover); font-size: var(--bt-label); letter-spacing: 0.02em; }
 
 /* 中文小字兜底：基线是 11–13px 的位置一律抬到 14px（硬指标：中文不得更小） */
-[data-skin='bento'] .section__title, [data-skin='bento'] .section__hint,
-[data-skin='bento'] .profile__meta, [data-skin='bento'] .setting-row__value,
-[data-skin='bento'] .stat__unit, [data-skin='bento'] .sheet__desc,
-[data-skin='bento'] .stage-option__desc, [data-skin='bento'] .stage-option__count,
-[data-skin='bento'] .skin-card__tag, [data-skin='bento'] .flash-card__reveal,
-[data-skin='bento'] .session-toast, [data-skin='bento'] .session-done__note,
-[data-skin='bento'] .parse-summary, [data-skin='bento'] .issues li,
-[data-skin='bento'] .hint__title, [data-skin='bento'] .hint__text,
-[data-skin='bento'] .mistake-row__meaning, [data-skin='bento'] .mistakes-empty__text,
+[data-skin='bento'] .section__title,
+[data-skin='bento'] .section__hint,
+[data-skin='bento'] .setting-row__value,
+[data-skin='bento'] .stat__unit,
+[data-skin='bento'] .sheet__desc,
+[data-skin='bento'] .stage-option__desc,
+[data-skin='bento'] .stage-option__count,
+[data-skin='bento'] .skin-card__tag,
+[data-skin='bento'] .flash-card__reveal,
+[data-skin='bento'] .session-toast,
+[data-skin='bento'] .session-done__note,
+[data-skin='bento'] .parse-summary,
+[data-skin='bento'] .issues li,
+[data-skin='bento'] .hint__title,
+[data-skin='bento'] .hint__text,
+[data-skin='bento'] .mistake-row__meaning,
+[data-skin='bento'] .mistakes-empty__text,
 [data-skin='bento'] .textarea { font-size: var(--bt-label); }
 
-[data-skin='bento'] .cal-kicker, [data-skin='bento'] .cal-section__hint,
-[data-skin='bento'] .cal-figure dt, [data-skin='bento'] .cal-note,
-[data-skin='bento'] .cal-hero__lede, [data-skin='bento'] .cal-day__weekday,
-[data-skin='bento'] .cal-day__reason, [data-skin='bento'] .cal-day__empty,
-[data-skin='bento'] .cal-batch, [data-skin='bento'] .cal-long__note,
 [data-skin='bento'] .cal-foot { font-size: var(--bt-label); text-transform: none; }
 
 /* .empty 分支：主磁贴不在场时，用一颗描边块接住留白，别散成一堆左对齐文本 */
@@ -466,82 +458,18 @@
 [data-skin='bento'][data-theme='dark'] .session-toast { border-color: var(--border-strong); border-inline-start-color: var(--warning); }
 [data-skin='bento'][data-theme='dark'] .session-done__note { border-color: var(--border-strong); border-inline-start-color: var(--border-strong); }
 
-/* ---------- 8C. 学习日历：读数磁贴阵（1 大 2 小 1 长）+ 双列日格阵（近排日宽格）---- */
-[data-skin='bento'] .cal-kicker { font-family: var(--font-mono); letter-spacing: 0.02em; }
-[data-skin='bento'] .cal-title { font-weight: 600; }
-[data-skin='bento'] .cal-title b { color: var(--accent-hover); font-weight: 600; }
-[data-skin='bento'] .cal-title__tag {
-  border-color: var(--border-strong); border-radius: var(--radius-sm); padding: 1px 6px;
-  font-family: var(--font-mono); font-size: var(--bt-label); color: var(--text-secondary);
-}
-[data-skin='bento'] .cal-title__tag.is-decrease,
-[data-skin='bento'] .cal-title__tag.is-paused { border-color: var(--warning); color: var(--warning); }
-
 /* 读数＝today 卡同款拓扑：到期复习占 2 列大格，逾期 / 今日已学 各 1 小格，连续优秀横跨整行 */
 [data-skin='bento'] .cal-figures {
   gap: var(--bt-gap); margin-top: var(--space-4); padding: var(--bt-gap); border-top: 0;
   border-radius: var(--radius-md); background: var(--surface-sunken);
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-[data-skin='bento'] .cal-figure {
-  min-width: 0; padding: 8px 10px 9px; border: 1px solid var(--border);
-  border-inline-start: 3px solid var(--border-strong); border-radius: var(--bt-tile-r); background: var(--surface);
-}
-[data-skin='bento'] .cal-figure:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; border-inline-start-color: var(--success); }
-[data-skin='bento'] .cal-figure:nth-child(2) { grid-column: 3; grid-row: 1; border-inline-start-color: var(--warning); }
-[data-skin='bento'] .cal-figure:nth-child(3) { grid-column: 4; grid-row: 1; border-inline-start-color: var(--accent); }
-[data-skin='bento'] .cal-figure:nth-child(4) { grid-column: 1 / span 4; grid-row: 2; }
-[data-skin='bento'] .cal-figure dt { color: var(--text-secondary); }
-[data-skin='bento'] .cal-figure dd { font-size: var(--bt-num-sm); }
-[data-skin='bento'] .cal-figure:nth-child(1) dd { font-size: var(--bt-num); }
-
-/* 日格＝磁贴阵：双列等格，首格（最近的排期日）横跨整行做宽格；格子内负荷是方形小签 */
-[data-skin='bento'] .cal-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bt-gap); }
-[data-skin='bento'] .cal-day {
-  gap: var(--space-1); padding: 10px var(--space-2); border: 1px solid var(--border);
-  border-radius: var(--bt-tile-r); background: var(--surface);
-}
-[data-skin='bento'] .cal-day:first-child { grid-column: 1 / -1; border-inline-start: 3px solid var(--border-strong); }
-[data-skin='bento'] .cal-day--today { margin-left: 0; border-left: 3px solid var(--accent); }
-[data-skin='bento'] .cal-day__date { font-size: 16px; font-weight: 600; }
-[data-skin='bento'] .cal-day:first-child .cal-day__date { font-size: 20px; }
-[data-skin='bento'] .cal-day__badge { border-radius: var(--radius-sm); padding: 1px 5px; font-weight: 500; }
-[data-skin='bento'] .cal-day__badge--quiet { border-color: var(--border-strong); }
-[data-skin='bento'] .cal-load { border-radius: var(--radius-sm); font-size: var(--bt-label); }
-[data-skin='bento'] .cal-batch { flex-wrap: wrap; }
-
-/* 说明句全部走「条状磁贴」：句 = 一条，不再散成裸段落；长期块同语言 */
-[data-skin='bento'] .cal-note {
-  margin-top: var(--space-3); padding: 8px var(--space-3); border: 0;
-  border-inline-start: 3px solid var(--border-strong); border-radius: var(--bt-tile-r);
-  background: var(--surface-sunken); color: var(--text-secondary);
-}
-[data-skin='bento'] .cal-note--warn { border-inline-start-color: var(--warning); color: var(--warning); }
-[data-skin='bento'] .cal-hero__reason {
-  padding: 8px var(--space-3); border: 1px solid var(--border);
-  border-inline-start: 3px solid var(--warning); border-radius: var(--bt-tile-r); background: var(--surface);
-}
-[data-skin='bento'] .cal-long__value {
-  padding: 10px var(--space-3); border: 1px solid var(--border);
-  border-inline-start: 3px solid var(--border-strong); border-radius: var(--bt-tile-r); background: var(--surface);
-}
-[data-skin='bento'] .cal-section__head h2 { font-weight: 600; }
 [data-skin='bento'] .cal-foot {
   margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--border-strong);
   font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
 }
 /* 深色档：槽改 --bg；大格数字用亮 teal；描边提亮一档 */
-[data-skin='bento'][data-theme='dark'] .cal-figures,
-[data-skin='bento'][data-theme='dark'] .cal-note { background: var(--bg); }
-[data-skin='bento'][data-theme='dark'] .cal-figure,
-[data-skin='bento'][data-theme='dark'] .cal-day,
-[data-skin='bento'][data-theme='dark'] .cal-hero__reason,
-[data-skin='bento'][data-theme='dark'] .cal-long__value { border-color: var(--border-strong); }
-[data-skin='bento'][data-theme='dark'] .cal-figure:nth-child(1) { border-inline-start-color: var(--success); }
-[data-skin='bento'][data-theme='dark'] .cal-figure:nth-child(2) { border-inline-start-color: var(--warning); }
-[data-skin='bento'][data-theme='dark'] .cal-figure:nth-child(3) { border-inline-start-color: var(--accent); }
-[data-skin='bento'][data-theme='dark'] .cal-hero__reason { border-inline-start-color: var(--warning); }
-[data-skin='bento'][data-theme='dark'] .cal-title b { color: var(--accent); }
+[data-skin='bento'][data-theme='dark'] .cal-figures { background: var(--bg); }
 
 /* ---------- 8D. 错词本：红边磁贴行 + 右侧「计数小格 / 台账两行」-------------------- */
 [data-skin='bento'] .mistakes__list { display: grid; grid-auto-rows: min-content; gap: var(--bt-gap); margin-top: var(--space-3); }
@@ -579,16 +507,6 @@
 [data-skin='bento'][data-theme='dark'] .mistakes-empty { border-color: var(--border-strong); }
 [data-skin='bento'][data-theme='dark'] .mistake-row { border-inline-start-color: var(--danger); }
 [data-skin='bento'][data-theme='dark'] .mistake-row__badge { border-color: var(--danger); background: var(--bg); }
-
-/* ---------- 8E. 我的：身份磁贴 + 大读数磁贴（数字格 + 长文槽）+ 台账行 ------------ */
-[data-skin='bento'] .profile {
-  gap: var(--space-3); margin-top: var(--space-4); padding: var(--space-3);
-  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface);
-}
-[data-skin='bento'] .avatar {
-  width: 56px; height: 56px; border: 1px solid var(--border); border-radius: var(--bt-tile-r);
-  background: var(--accent-weak); color: var(--accent-hover); font-size: 24px; font-weight: 600;
-}
 /* 章节小标＝等宽台账标：3px 左签条 + mono 14，全站统一 */
 [data-skin='bento'] .section__title {
   display: inline-flex; align-items: center; padding-inline-start: 9px;
@@ -637,8 +555,6 @@
 [data-skin='bento'] .skin-card[aria-pressed='true'] { border-color: var(--accent); border-inline-start-color: var(--accent); background: var(--accent-weak); box-shadow: none; }
 [data-skin='bento'] .skin-card[aria-pressed='true'] .skin-card__tag { color: var(--text-secondary); }
 /* 深色档 */
-[data-skin='bento'][data-theme='dark'] .profile,
-[data-skin='bento'][data-theme='dark'] .avatar,
 [data-skin='bento'][data-theme='dark'] .stat__num,
 [data-skin='bento'][data-theme='dark'] .stat__unit,
 [data-skin='bento'][data-theme='dark'] .progress-track,
@@ -649,7 +565,6 @@
 [data-skin='bento'][data-theme='dark'] .stat__unit,
 [data-skin='bento'][data-theme='dark'] .progress-track,
 [data-skin='bento'][data-theme='dark'] .stepper { background: var(--bg); }
-[data-skin='bento'][data-theme='dark'] .avatar { color: var(--accent); }
 [data-skin='bento'][data-theme='dark'] .stat__num { border-inline-start-color: var(--accent); }
 [data-skin='bento'][data-theme='dark'] .stage-option[aria-pressed='true'],
 [data-skin='bento'][data-theme='dark'] .skin-card[aria-pressed='true'] { border-color: var(--accent); border-inline-start-color: var(--accent); }
@@ -743,8 +658,6 @@
   [data-skin='bento'] .study-progress { margin-inline: max(var(--page-x), calc((100% - var(--content-max)) / 2)); }
   [data-skin='bento'] .answer-dock { padding-inline: max(var(--page-x), calc((100% - var(--content-max)) / 2)); }
   [data-skin='bento'] .word-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  [data-skin='bento'] .cal-days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  [data-skin='bento'] .cal-day:first-child { grid-column: 1 / span 2; }
   [data-skin='bento'] .dock { grid-template-columns: 1fr 1fr 1.15fr 1.7fr; }
 }
 
@@ -754,8 +667,6 @@
   [data-skin='bento'] .today-card__figure { padding: 9px var(--space-1) 10px var(--space-2); }
   [data-skin='bento'] .today-card__figure:nth-child(2) { padding-bottom: 26px; }
   [data-skin='bento'] .word-row { grid-template-columns: 30px minmax(0, 1fr); }
-  [data-skin='bento'] .cal-load { padding: 2px 5px; }
-  [data-skin='bento'] .cal-figure { padding: 7px 8px 8px; }
   [data-skin='bento'] .stat__num { min-width: 84px; }
 }
 

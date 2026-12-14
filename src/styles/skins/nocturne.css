@@ -118,7 +118,6 @@
   font-size: 20px; font-weight: 600; letter-spacing: 0.18em; line-height: 1.2;
 }
 [data-skin='nocturne'] .brand__dot { display: none; } /* 强调色只留给语义位 */
-[data-skin='nocturne'] .brand__latin { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; color: var(--text-tertiary); }
 /* 钩子：开。14px 大写宽字距 tertiary（v11.1 建议修 #2：13px 是「>4 汉字」软线以下，
    矩阵 B 的 warnList 在 768/1440 首页点名「四级核心词」5 字 13px）；窄档降级见 §14 */
 [data-skin='nocturne'] .topbar__meta {
@@ -180,8 +179,6 @@
   letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--text);
 }
 [data-skin='nocturne'] .start__actions { margin-top: var(--space-6); }
-[data-skin='nocturne'] .start__foot { font-size: 14px; }
-[data-skin='nocturne'] .start__rule { background: var(--border); } /* v2：通栏就是一条 1px border，不做渐变 */
 
 /* ---------- 6. 今日数据带（去卡片盒） ------------------------------------ */
 /* 盒子拆掉：上 1px 粗线（border-strong）+ 下 1px 细线，四等分数字 */
@@ -262,10 +259,8 @@
 [data-skin='nocturne'] .sheet__desc,
 [data-skin='nocturne'] .issues,
 [data-skin='nocturne'] .study-bar__sub,
-[data-skin='nocturne'] .profile__meta,
 [data-skin='nocturne'] .stat__unit,
-[data-skin='nocturne'] .parse-summary,
-[data-skin='nocturne'] .cal-day__reason { font-size: 14px; }
+[data-skin='nocturne'] .parse-summary { font-size: 14px; }
 [data-skin='nocturne'] .empty { gap: var(--space-4); padding: var(--space-7) 0; }
 /* 空态标题是中文 → 走 sans（base 600 即可），只有按钮保持描边冷线 */
 [data-skin='nocturne'] .empty .btn--primary { width: auto; padding-inline: var(--space-6); }
@@ -364,7 +359,6 @@
 [data-skin='nocturne'] .answer-btn--known { border-top: var(--nc-over-key); color: var(--accent); font-weight: 600; flex-grow: 1.5; }
 [data-skin='nocturne'] .answer-btn--fuzzy { color: var(--text); }
 [data-skin='nocturne'] .answer-btn--unknown { color: var(--danger); } /* 红只在此处 = 「不认识」错词语义 */
-[data-skin='nocturne'] .answer-btn--ghost { border-top: var(--nc-over-quiet); color: var(--text-tertiary); }
 /* 按压：本案「认识」是无填充排印键，底色若吃全局 accent-press 会变成
    浅蓝字压中蓝底（实测 1.47:1，字看不见）。填充只给 press 的一瞬，且用自己那对配色。 */
 [data-skin='nocturne'] .answer-btn--known:active:not(:disabled) {
@@ -390,86 +384,8 @@
 /* 结构动作：日卡拆掉纵列流水，改成两栏日志——左栏星表日期（等宽数字对齐一列），
    右栏负荷读数排（发丝竖线分格，不再是胶囊）；读数带 = 四格星表，竖线分栏 */
 [data-skin='nocturne'] .cal { counter-reset: nc-sect; }
-[data-skin='nocturne'] .cal-hero { padding-bottom: var(--space-6); border-bottom: var(--nc-hair-strong); }
-/* 星表日期行：数字位落 Newsreader，CJK 落 Plex（--nc-latin 栈内回退） */
-[data-skin='nocturne'] .cal-kicker {
-  font-family: var(--nc-latin); font-size: 14px; font-weight: 500; letter-spacing: 0.14em;
-  text-transform: uppercase; font-variant-numeric: tabular-nums;
-}
-[data-skin='nocturne'] .cal-title { margin-top: var(--space-3); letter-spacing: 0; }
-/* 月名大标的可守替代：标题里的真数字做 44px 星表大字（拉丁月名 DOM 里没有，不硬造） */
-[data-skin='nocturne'] .cal-title b { font-family: var(--nc-latin); font-size: 44px; font-weight: 500; line-height: 1; color: var(--accent); }
-[data-skin='nocturne'] .cal-title__sep { font-family: var(--nc-latin); font-size: 28px; line-height: 1; color: var(--border-strong); }
-[data-skin='nocturne'] .cal-title__sub { font-family: var(--nc-latin); font-size: 15px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-[data-skin='nocturne'] .cal-title__tag { border-radius: var(--radius-sm); font-family: var(--font-sans); }
-[data-skin='nocturne'] .cal-hero__reason { font-size: 14px; line-height: 1.7; }
 /* 读数四格：等宽大字 + 格间发丝竖线（星表分栏） */
 [data-skin='nocturne'] .cal-figures { gap: var(--space-4) 0; margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--nc-hair-line); }
-[data-skin='nocturne'] .cal-figure + .cal-figure { border-left: 1px solid var(--border); padding-left: var(--space-3); }
-[data-skin='nocturne'] .cal-figure dt { font-size: 13px; letter-spacing: 0.14em; }
-[data-skin='nocturne'] .cal-figure dd { font-family: var(--nc-latin); font-size: 26px; font-weight: 500; line-height: 1.2; }
-[data-skin='nocturne'] .cal-note { font-size: 14px; border-left-width: 1px; }
-[data-skin='nocturne'] .cal-note--warn { border-left-color: var(--warning); color: var(--warning); }
-[data-skin='nocturne'] .cal-hero__lede { font-size: 14px; color: var(--text-secondary); line-height: 1.75; }
-[data-skin='nocturne'] .cal-section { counter-increment: nc-sect; }
-[data-skin='nocturne'] .cal-section__head { padding-bottom: var(--space-3); border-bottom: var(--nc-hair-strong); }
-/* 章节题 = 衬线小标 + 前缀零填充编号（计数器是真结构，不是假数据） */
-[data-skin='nocturne'] .cal-section__head h2 { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.06em; }
-[data-skin='nocturne'] .cal-section__head h2::before {
-  content: counter(nc-sect, decimal-leading-zero); font-family: var(--nc-latin); font-weight: 500;
-  letter-spacing: 0.1em; color: var(--accent); margin-right: var(--space-3);
-}
-[data-skin='nocturne'] .cal-section__hint { font-family: var(--font-sans); font-size: 14px; font-weight: 400; letter-spacing: 0.04em; text-transform: none; }
-/* 日志行：钉死「头栏 + 右侧四行」的网格（行列都钉，防隐式列挤窄） */
-[data-skin='nocturne'] .cal-day {
-  display: grid; grid-template-columns: var(--nc-ledger-x) minmax(0, 1fr);
-  grid-template-rows: repeat(4, minmax(0, auto)); row-gap: 0; column-gap: var(--space-4);
-  align-content: start; padding-block: var(--space-4); border-bottom: var(--nc-hair-line);
-}
-[data-skin='nocturne'] .cal-day__head {
-  grid-column: 1; grid-row: 1 / span 4; flex-direction: column; align-items: flex-start; gap: 2px;
-}
-[data-skin='nocturne'] .cal-day__load { grid-column: 2; grid-row: 1; gap: var(--space-1) var(--space-3); }
-[data-skin='nocturne'] .cal-day__batches { grid-column: 2; grid-row: 2; margin-top: var(--space-2); }
-[data-skin='nocturne'] .cal-day__empty { grid-column: 2; grid-row: 3; margin-top: var(--space-2); font-size: 14px; }
-[data-skin='nocturne'] .cal-day__reason { grid-column: 2; grid-row: 4; margin-top: var(--space-2); }
-[data-skin='nocturne'] .cal-day__date {
-  font-family: var(--nc-latin); font-size: 19px; font-weight: 500; line-height: 1.25;
-  font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
-}
-[data-skin='nocturne'] .cal-day__weekday { font-size: 13px; letter-spacing: 0.14em; }
-[data-skin='nocturne'] .cal-day__badge { border-radius: var(--radius-sm); font-size: 12px; letter-spacing: 0.08em; }
-[data-skin='nocturne'] .cal-day__badge--quiet { border-color: var(--border); color: var(--text-tertiary); }
-[data-skin='nocturne'] .cal-day--today .cal-day__date { font-weight: 600; }
-/* 负荷读数排：胶囊壳全拆，只留尾随发丝竖线分格（末格无线） */
-[data-skin='nocturne'] .cal-load {
-  border: 0; border-right: var(--nc-hair-line); border-radius: 0; background: transparent;
-  padding: 0 var(--space-3) 0 0; gap: 6px; font-size: 14px; color: var(--text-secondary);
-}
-[data-skin='nocturne'] .cal-day__load .cal-load:last-child { border-right: 0; padding-right: 0; }
-[data-skin='nocturne'] .cal-load__k { font-size: 12px; letter-spacing: 0.1em; color: var(--text-tertiary); }
-[data-skin='nocturne'] .cal-load__v { font-family: var(--nc-latin); font-size: 17px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
-[data-skin='nocturne'] .cal-load__u { font-size: 12px; color: var(--text-tertiary); }
-/* 主槽（复习）：分格线加重 + 数字升一级，绑真数据的强调，不是假刻度 */
-[data-skin='nocturne'] .cal-load--primary {
-  border: 0; border-right: var(--nc-hair-strong); background: transparent; padding: 0 var(--space-3) 0 0;
-  color: var(--text-secondary); font-size: 14px;
-}
-[data-skin='nocturne'] .cal-load--primary .cal-load__v { font-family: var(--nc-latin); font-size: 19px; font-weight: 600; color: var(--accent); }
-[data-skin='nocturne'] .cal-load__dot { width: 5px; height: 5px; border-radius: 0; }
-[data-skin='nocturne'] .cal-load--warn { border-right-color: var(--warning); color: var(--warning); }
-[data-skin='nocturne'] .cal-load--warn .cal-load__v { color: var(--warning); }
-/* 「确实没有」占位格：分格线改虚线，缺席有记号 */
-[data-skin='nocturne'] .cal-load--quiet { border-right: 1px dashed var(--border); color: var(--text-tertiary); }
-[data-skin='nocturne'] .cal-load--quiet .cal-load__v { color: var(--text-tertiary); font-size: 15px; }
-[data-skin='nocturne'] .cal-load--up { border-right: 0; padding-right: 0; color: var(--text-secondary); }
-/* 来源行：← 指回「这批词哪天学的」，等宽日期对齐 */
-[data-skin='nocturne'] .cal-batch { font-size: 14px; gap: var(--space-3); }
-[data-skin='nocturne'] .cal-batch__k { font-family: var(--nc-latin); min-width: 4.5em; letter-spacing: 0.03em; }
-[data-skin='nocturne'] .cal-batch__k::before { content: '←'; margin-right: 6px; color: var(--border-strong); }
-[data-skin='nocturne'] .cal-batch__v { font-family: var(--nc-latin); font-variant-numeric: tabular-nums; }
-[data-skin='nocturne'] .cal-long__value { font-family: var(--nc-latin); font-size: 16px; font-variant-numeric: tabular-nums; }
-[data-skin='nocturne'] .cal-long__note { font-size: 14px; line-height: 1.8; color: var(--text-secondary); }
 [data-skin='nocturne'] .cal-foot { font-family: var(--nc-latin); font-size: 14px; letter-spacing: 0.04em; } /* 数字条里夹着「目标/上限/未学」12 个汉字 */
 
 /* ---------- 11. 错词本：索引排印 ------------------------------------------ */
@@ -505,17 +421,6 @@
 /* 结构动作：设置页当书稿——章节题是衬线小标 + 通栏粗线，读数是大数字排印（无方卡），
    阶段选择拆掉按钮壳，做成双栏目录行（选中 = 底部粗线 + ✓ 排印记号） */
 [data-skin='nocturne'] .topbar__title { font-size: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-[data-skin='nocturne'] .profile {
-  gap: var(--space-5); padding-block: var(--space-5);
-  border-top: var(--nc-hair-strong); border-bottom: var(--nc-hair-line);
-}
-[data-skin='nocturne'] .avatar {
-  background: transparent; border: 1px solid var(--border-strong); border-radius: 50%;
-  color: var(--text); font-family: var(--font-serif); font-size: 22px; font-weight: 500;
-}
-[data-skin='nocturne'] .profile__name { font-size: 22px; letter-spacing: 0.02em; border-bottom: 1px solid var(--border-strong); }
-[data-skin='nocturne'] .profile__name:hover { border-bottom-color: var(--accent); }
-[data-skin='nocturne'] .profile__meta { font-family: var(--nc-latin); font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
 [data-skin='nocturne'] .section { padding-block: var(--space-6); border-top: var(--nc-hair-line); }
 [data-skin='nocturne'] .section__head { margin-bottom: var(--space-4); }
 /* 章节题：衬线小标（CJK 走宋体位，正是「书卷章题」要的） */
@@ -612,7 +517,6 @@
   [data-skin='nocturne'] .today-card__figures { column-gap: var(--space-5); }
   [data-skin='nocturne'] .dock { border-radius: var(--radius-md); }
   [data-skin='nocturne'] .cal-figures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  [data-skin='nocturne'] .cal-figure + .cal-figure { padding-left: var(--space-4); }
 }
 
 /* 窄屏（<480）：错词条目的右栏折到条目下方，360 零溢出 */
@@ -655,7 +559,6 @@
   [data-skin='nocturne'] .answer-btn:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
   [data-skin='nocturne'] .answer-btn--known:hover { color: var(--accent-hover); }
   [data-skin='nocturne'] .answer-btn--unknown:hover { color: var(--danger); }
-  [data-skin='nocturne'] .answer-btn--ghost:hover { color: var(--text-secondary); }
   [data-skin='nocturne'] .flash-card__reveal:hover { color: var(--accent); border-bottom-style: solid; }
   [data-skin='nocturne'] .segmented__item:hover { color: var(--text); }
   [data-skin='nocturne'] .stage-option:hover { border-bottom-color: var(--border-strong); }
