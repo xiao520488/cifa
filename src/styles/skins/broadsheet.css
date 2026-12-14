@@ -429,6 +429,16 @@
   border-bottom-color: var(--text);
 }
 
+/* 满版但手机装不下：390×844 实测内容 762.3、可用 741（差 37px）；
+   360×800 更差（758.6 vs 697）。这里只收手机档的密度，桌面档（≥768 §11 两栏）不动：
+   报名上留白 16→12、双线栏上下各 7→6、版心三条间隙 20→16、分类广告栏行 19→13。合计 −43。 */
+@media (max-width: 767px) {
+  [data-skin='broadsheet'] .start__masthead { padding-top: var(--space-3); padding-bottom: 6px; }
+  [data-skin='broadsheet'] .start__kicker { padding-block: 6px; }
+  [data-skin='broadsheet'] .start__body { gap: var(--space-4) 0; }
+  [data-skin='broadsheet'] .start__spec-row { padding-block: 6px 7px; }
+}
+
 /* 小灰字：--text-secondary #4c4c45 在底纹 #eaeae5 上 = 7.2:1（暗档 #c3c1b8 / #242420 = 8.7:1） */
 [data-skin='broadsheet'] .start__spec-k {
   font-family: var(--font-mono);
