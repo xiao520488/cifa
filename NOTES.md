@@ -1,12 +1,20 @@
 # NOTES
 
-## 2026-12-14 · 清审计残留（`eb1ffab`，已提交未推，工作树干净）
+## 2026-12-14 · 清审计残留 + broadsheet 手机首屏收口（`eb1ffab` + `56ed277` + `19519d2`，已提交未推，工作树干净）
 
 - **删了 `scripts/audit-calendar.js`（92 行）**：它审的是 v1.2 老日历（`.cal-day` / `.cal-load` / `.cal-section__head` / 「接下来 7 天」），v2 第二阶段换页后这些节点全没了 → 现在跑起来 `cells=0`、断言数组全空 → **假绿**（比没有更危险，谁都可以拿它当证据）。删前 grep 过：全仓零调用、无配套 `cfg-calendar*.json`、`package.json` 里也没有。新日历的审计是 `audit-month.js` + `cfg-month.json`（18 组），职责不重叠。**以后再 grep 这个文件名会找不到，别以为丢了东西。**
 - **`audit-screens.js:126` 去掉 `.cal-hero__actions .btn--primary` 死兜底**：session 导航只剩首页 `.start .start__actions .btn--primary` 一个入口（v2 第一阶段就把日历页那个按钮整块删了）。注释里也顺手把死类名换成中文描述——**`dead-css.mjs` 把 `scripts/` 也算「类名出现过」**，注释里留类名会给未来的死 CSS 打掩护。
 - **门禁（实跑）**：`tsc` 0 · `vite build` 0（798ms）· `audit-screens` **54/54 passN · failCount 0 · dataKept true**（44s，`out/smoke-tabs-full.json`；全量，不是子集）· session 专项 2/2（paper/light/390）· `dead-css.mjs` 仍 **16 条**、全是 `is-*` / `has-*` 动态类，与上一轮基线一致。
 - **两个环境坑复发验证**：① 本机是 **Windows PowerShell 5.1**（不是 pwsh 7）：`node ... > out\x.json` 重定向写的是 **UTF-16LE**，`JSON.parse` 直接报 `Unexpected token '\ufeff'`；要么用 `cmd /c` 重定向，要么读回时按 `Encoding::Unicode` 转 UTF-8。② `Get-Content -Raw | ConvertFrom-Json` 读 `package.json` 也炸（原因同源：默认按 ANSI 解码 UTF-8 中文）。
 - **没做的**：文档里的历史提及（`DESIGN_REVIEW.md:689`、`docs/SCREEN_SWEEP.md:46`）保留原文；commit **未 push**。审计用的 dev server 是临时起的，跑完已收（`port 5173 closed`），没留后台进程。
+
+### 同一天续做：broadsheet 首页首屏收口（`56ed277` + `19519d2`）
+
+- **真实病灶**：滚动容器是 `.app__main`，不是文档（`document.scrollHeight - clientHeight = 0`）。390×844：可用 741、`.start` 内容 762.3、再加 `.screen` 底部 16px 内边距 → **多 37**。360×800 更糟：可用 697、内容 758.6 → **多 78**（老笔记只记了 390 的 37，360 这条是这次量出来的）。
+- **两档收口（都只包媒体查询，桌面 ≥768 一个字没动）**：≤767px——报名上留白 16→12、双线栏上下 7→6、版心间隙 20→16、广告栏行 19→13（−43）；≤380px——版心间隙 16→12、版心上留白 20→16、行情字 20→16（−41.6）。实测 **390 / 360 / 768 / 1440 × 明暗，`scrollY` 全 0**；390 的今日卡末行「按你的目标 20 个发放。」从被截到完整露出。没有藏任何一行信息。
+- **坑（当场踩了两次，必复发）**：① **媒体查询块必须写在被覆盖规则之后**——同权重只靠书写顺序取胜；我把 ≤380 的 `.start__spec-v { font-size }` 放在了基础规则前面，被后者原地盖掉，360 只从 78 降到 35（以为算了 25.6 其实没生效），挪到文件下方才归零。② **别用截图判断差 1px**：360 收口后还差 1（`start 682 + 16 = 698 > 697`），截图完全看不出来，只有 `scrollHeight - clientHeight` 的数字能看出来；再补一条 `padding-top 20→16` 才 0。
+- **门禁**：`audit-screens` broadsheet @390 6/6、@360 6/6 全 `failCount 0`；**全量 54/54**（`out/gate54-after-360.json`）· `vite build` 0 · 截图 `out/final-bs-{light,dark}-{390,360}.png`。
+- **仍未解决（另一件事）**：≤700px 高的矮屏（如 375×667）内容 678 仍放不下 564，首页必须滚——这不是 37px 那条遗留，要收得先决定「矮屏是否接受滚动」。push 仍未做。
 
 ## 2026-12-14 · 清死 CSS 收口（0833aaa + 28475a8 + cf5a1e1，-1045 行，已推 origin/main = cf5a1e1，工作树干净）
 
