@@ -1,5 +1,13 @@
 # NOTES
 
+## 2026-12-14 · 清审计残留（`eb1ffab`，已提交未推，工作树干净）
+
+- **删了 `scripts/audit-calendar.js`（92 行）**：它审的是 v1.2 老日历（`.cal-day` / `.cal-load` / `.cal-section__head` / 「接下来 7 天」），v2 第二阶段换页后这些节点全没了 → 现在跑起来 `cells=0`、断言数组全空 → **假绿**（比没有更危险，谁都可以拿它当证据）。删前 grep 过：全仓零调用、无配套 `cfg-calendar*.json`、`package.json` 里也没有。新日历的审计是 `audit-month.js` + `cfg-month.json`（18 组），职责不重叠。**以后再 grep 这个文件名会找不到，别以为丢了东西。**
+- **`audit-screens.js:126` 去掉 `.cal-hero__actions .btn--primary` 死兜底**：session 导航只剩首页 `.start .start__actions .btn--primary` 一个入口（v2 第一阶段就把日历页那个按钮整块删了）。注释里也顺手把死类名换成中文描述——**`dead-css.mjs` 把 `scripts/` 也算「类名出现过」**，注释里留类名会给未来的死 CSS 打掩护。
+- **门禁（实跑）**：`tsc` 0 · `vite build` 0（798ms）· `audit-screens` **54/54 passN · failCount 0 · dataKept true**（44s，`out/smoke-tabs-full.json`；全量，不是子集）· session 专项 2/2（paper/light/390）· `dead-css.mjs` 仍 **16 条**、全是 `is-*` / `has-*` 动态类，与上一轮基线一致。
+- **两个环境坑复发验证**：① 本机是 **Windows PowerShell 5.1**（不是 pwsh 7）：`node ... > out\x.json` 重定向写的是 **UTF-16LE**，`JSON.parse` 直接报 `Unexpected token '\ufeff'`；要么用 `cmd /c` 重定向，要么读回时按 `Encoding::Unicode` 转 UTF-8。② `Get-Content -Raw | ConvertFrom-Json` 读 `package.json` 也炸（原因同源：默认按 ANSI 解码 UTF-8 中文）。
+- **没做的**：文档里的历史提及（`DESIGN_REVIEW.md:689`、`docs/SCREEN_SWEEP.md:46`）保留原文；commit **未 push**。审计用的 dev server 是临时起的，跑完已收（`port 5173 closed`），没留后台进程。
+
 ## 2026-12-14 · 清死 CSS 收口（0833aaa + 28475a8 + cf5a1e1，-1045 行，已推 origin/main = cf5a1e1，工作树干净）
 
 - **这一段做了什么**：v2 三阶段换页后没人匹配的 CSS 全删——老「接下来 7 天」日历（`.cal-day*` / `.cal-load*` / `.cal-batch*` / `.cal-long*` / `.cal-figure` / `.cal-title*` / `.cal-note*` / `.cal-kicker` / `.cal-section*` / `.cal-hero*`）、昵称头像块（`.profile*` / `.avatar`）、首页报尾（`.start__foot` / `.start__rule`）、`.brand__latin`、`.answer-btn--ghost`、`.today-card__actions`、`.cal-detail__tag.is-miss`，外加 `copy.ts` 的 `CALENDAR_FORECAST_EXPLAIN_TITLE/BODY`。app.css -444 行，九套皮肤共 -600 行。
